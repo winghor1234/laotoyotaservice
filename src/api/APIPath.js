@@ -80,6 +80,7 @@ export default class APIPath {
     static EXPORT_PROMOTION = `${this.BASE_URL}/promotion/export`;
     static CREATE_PROMOTION = `${this.BASE_URL}/promotion/insert`;
     static UPDATE_PROMOTION(id) { return `${this.BASE_URL}/promotion/update/${id}` }
+    static UPDATE_PROMOTION_STATUS(id) { return `${this.BASE_URL}/promotion/updateStatus/${id}` }
     static DELETE_PROMOTION(id) { return `${this.BASE_URL}/promotion/delete/${id}` }
 
 

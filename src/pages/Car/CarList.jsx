@@ -102,7 +102,7 @@ const CarList = () => {
           transformData={(item) => ({
             userId: null,
             frameNumber: toSafeString(item["FrameNumber"]),
-            model: toSafeString(item["Model"]),
+            model: item["Model"] ? toSafeString(item["Model"]) : null,
             plateNumber: toSafeString(item["PlateNumber"]),
             engineNumber: item["EngineNumber"] ? toSafeString(item["EngineNumber"]) : null,
             province: item["Province"] ? toSafeString(item["Province"]) : null,

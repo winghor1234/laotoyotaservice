@@ -23,5 +23,10 @@
   "item_range": "Item Range",
   "list": "List",
   "from": "From",
-  "to": "go to page"
+  "to": "go to page",
+  "status": "Status",
+  "active": "Active",
+  "inactive": "Inactive",
+  "status_success": "Status updated successfully",
+  "status_error": "Failed to update status"
 }
