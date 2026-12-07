@@ -98,7 +98,7 @@ const CarList = () => {
         </button>
         <ImportExcel
           apiPath={APIPath.CREATE_CAR}
-          requiredFields={["FrameNumber", "PlateNumber", "Model"]}
+          requiredFields={["FrameNumber"]}
           transformData={(item) => ({
             userId: null,
             frameNumber: toSafeString(item["FrameNumber"]),
