@@ -1,6 +1,6 @@
 
 
-import { Edit, Eye, Trash } from "lucide-react";
+import { Edit, Eye, Trash, X } from "lucide-react";
 import AddCarFormPopup from "./AddCarForm";
 import SelectDate from "../../utils/SelectDate";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import axiosInstance from "../../utils/AxiosInstance";
 import APIPath from "../../api/APIPath";
 import { useTranslation } from "react-i18next";
 import ImportExcel from "../../utils/ImportExel";
+import ImportExcelBulk from "../../utils/ImportExcelBulk";
 import { useNavigate } from "react-router-dom";
 import useServerFilterPagination from "../../utils/useServerFilterPagination";
 import ExportExcelPopup from "../../utils/exportExelPopup";
@@ -18,6 +19,7 @@ import { toSafeString } from "../../utils/toSafeString";
 
 const CarList = () => {
   const { t } = useTranslation("car");
+  const { t: tUtil } = useTranslation("util");
   const navigate = useNavigate();
 
   // Popup
@@ -25,6 +27,29 @@ const CarList = () => {
   const [showEditCarForm, setShowEditCarForm] = useState(false);
   const [open, setOpen] = useState(false);
   const [carId, setCarId] = useState(null);
+  const [importProgress, setImportProgress] = useState({
+    loading: false,
+    completed: 0,
+    total: 0,
+    created: 0,
+    duplicate: 0,
+    failed: 0,
+    failures: [],
+    errorMessage: "",
+  });
+
+  const closeImportProgress = () => {
+    setImportProgress({
+      loading: false,
+      completed: 0,
+      total: 0,
+      created: 0,
+      duplicate: 0,
+      failed: 0,
+      failures: [],
+      errorMessage: "",
+    });
+  };
 
   // ===============================
   // useServerFilterPagination
@@ -76,40 +101,101 @@ const CarList = () => {
   return (
     <div>
       {/* Search + Date + Export or download */}
-      <div className="flex justify-end items-center mb-6">
-        <SelectDate
-          searchValue={search}
-          onSearchChange={handleSearch}
-          onDateChange={handleDateChange}
-        />
-        <DownloadButton open={open} setOpen={setOpen} />
-        {open && (
-          <ExportExcelPopup
-            apiUrl={APIPath.EXPORT_CAR}
-            fileName="car-report.xlsx"
-            onClose={() => setOpen(false)}
+      <div className="mb-6">
+        <div className="flex justify-end items-center">
+          <SelectDate
+            searchValue={search}
+            onSearchChange={handleSearch}
+            onDateChange={handleDateChange}
           />
+          <DownloadButton open={open} setOpen={setOpen} />
+          {open && (
+            <ExportExcelPopup
+              apiUrl={APIPath.EXPORT_CAR}
+              fileName="car-report.xlsx"
+              onClose={() => setOpen(false)}
+            />
+          )}
+          <button
+            onClick={() => setShowAddCarForm(true)}
+            className="bg-blue-600 hover:bg-blue-700 transition-colors px-5 py-3.5 text-white rounded font-medium cursor-pointer text-sm sm:text-base mr-2"
+          >
+            {t("add")}
+          </button>
+          <ImportExcelBulk
+            apiPath={APIPath.IMPORT_CAR_BULK}
+            requiredFields={["FrameNumber"]}
+            onProgressChange={setImportProgress}
+            transformData={(item) => ({
+              userId: null,
+              frameNumber: toSafeString(item["FrameNumber"]),
+              model: item["Model"] ? toSafeString(item["Model"]) : null,
+              plateNumber: toSafeString(item["PlateNumber"]),
+              engineNumber: item["EngineNumber"] ? toSafeString(item["EngineNumber"]) : null,
+              province: item["Province"] ? toSafeString(item["Province"]) : null,
+              color: item["Color"] ? toSafeString(item["Color"]) : null,
+            })}
+            onUploadSuccess={async () => {
+              if (!(await fetchData())) throw new Error();
+            }}
+          />
+        </div>
+        {importProgress.total > 0 && (
+          <div className="mt-3 w-full" aria-live="polite">
+            <div className="mb-1 flex items-center justify-between gap-3">
+              <div className="text-xs text-gray-600">
+                {tUtil("import_progress", {
+                  completed: importProgress.completed,
+                  total: importProgress.total,
+                })}
+                {" · "}{importProgress.created} {tUtil("created")}
+                {" · "}{importProgress.duplicate} {tUtil("duplicates")}
+                {" · "}{importProgress.failed} {tUtil("failed")}
+              </div>
+              {!importProgress.loading && (
+                <button
+                  type="button"
+                  onClick={closeImportProgress}
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-800 cursor-pointer"
+                  aria-label={tUtil("close_import_progress")}
+                  title={tUtil("close_import_progress")}
+                >
+                  <X size={16} />
+                </button>
+              )}
+            </div>
+            <div
+              className="h-2 w-full overflow-hidden rounded-full bg-gray-200"
+              role="progressbar"
+              aria-label={tUtil("import_progress", {
+                completed: importProgress.completed,
+                total: importProgress.total,
+              })}
+              aria-valuemin={0}
+              aria-valuemax={importProgress.total}
+              aria-valuenow={importProgress.completed}
+            >
+              <div
+                className="h-full rounded-full bg-green-500 transition-all duration-300"
+                style={{
+                  width: `${Math.min((importProgress.completed / importProgress.total) * 100, 100)}%`,
+                }}
+              />
+            </div>
+            {importProgress.errorMessage && (
+              <p className="mt-2 text-sm text-red-600">{importProgress.errorMessage}</p>
+            )}
+            {importProgress.failures?.length > 0 && (
+              <ul className="mt-2 max-h-40 overflow-y-auto text-xs text-red-600">
+                {importProgress.failures.map((failure) => (
+                  <li key={failure.sheetRow}>
+                    {tUtil("row_label")} {failure.sheetRow}: {failure.message}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         )}
-        <button
-          onClick={() => setShowAddCarForm(true)}
-          className="bg-blue-600 hover:bg-blue-700 transition-colors px-5 py-3.5 text-white rounded font-medium cursor-pointer text-sm sm:text-base mr-2"
-        >
-          {t("add")}
-        </button>
-        <ImportExcel
-          apiPath={APIPath.CREATE_CAR}
-          requiredFields={["FrameNumber"]}
-          transformData={(item) => ({
-            userId: null,
-            frameNumber: toSafeString(item["FrameNumber"]),
-            model: item["Model"] ? toSafeString(item["Model"]) : null,
-            plateNumber: toSafeString(item["PlateNumber"]),
-            engineNumber: item["EngineNumber"] ? toSafeString(item["EngineNumber"]) : null,
-            province: item["Province"] ? toSafeString(item["Province"]) : null,
-            color: item["Color"] ? toSafeString(item["Color"]) : null,
-          })}
-          onUploadSuccess={() => fetchData()}
-        />
       </div>
 
       {/* Desktop Table Layout */}

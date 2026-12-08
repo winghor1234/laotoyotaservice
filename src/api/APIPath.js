@@ -113,6 +113,7 @@ export default class APIPath {
     static GET_ALL_CAR = `${this.BASE_URL}/car/getAll`;
     static EXPORT_CAR = `${this.BASE_URL}/car/export`;
     static CREATE_CAR = `${this.BASE_URL}/car/insert`;
+    static IMPORT_CAR_BULK = `${this.BASE_URL}/car/insert/bulk`;
     static UPDATE_CAR(id) { return `${this.BASE_URL}/car/update/${id}` }
     static DELETE_CAR(id) { return `${this.BASE_URL}/car/delete/${id}` }
 
