@@ -21,7 +21,7 @@ const useServerFilterPagination = ({ apiCall, limit = 10, enabled = true, status
     }, [apiCall]);
 
     const fetchData = useCallback(async () => {
-        if (enabled !== true) return;
+        if (enabled !== true) return false;
         try {
             setLoading(true);
             const res = await apiCallRef.current({ page, limit, search, startDate, endDate, status });
@@ -29,8 +29,10 @@ const useServerFilterPagination = ({ apiCall, limit = 10, enabled = true, status
             setData(result?.data || []);
             setTotalPage(Number(result.totalPage) || 1);
             setTotalCount(Number(result.count) || 0);
+            return true;
         } catch (error) {
             console.error("Fetch error:", error);
+            return false;
         } finally {
             setLoading(false);
         }
