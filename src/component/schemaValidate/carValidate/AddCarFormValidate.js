@@ -10,12 +10,12 @@ import { useTranslation } from 'react-i18next';
 
 const addCarSchema = (t) => z.object({
     userId: z.string().optional(),
-    model: z.string().min(2, t("min_length_2")),
-    engineNumber: z.string().min(2, t("min_length_2")),
     frameNumber: z.string().min(2, t("min_length_2")),
-    plateNumber: z.string().min(2, t("min_length_2")),
-    province: z.string().min(2, t("min_length_2")),
-    color: z.string().min(2, t("min_length_2")),
+    model: z.string().optional(),
+    engineNumber: z.string().optional(),
+    plateNumber: z.string().optional(),
+    province: z.string().optional(),
+    color: z.string().optional(),
 });
 
 export const useAddCarForm = ({ handleFetchCar, onClose }) => {
