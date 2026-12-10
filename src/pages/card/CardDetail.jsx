@@ -181,7 +181,7 @@ const CardDetail = () => {
                                     </p>
 
                                     <p className="text-base text-gray-800">
-                                        {cardData.total_point || 0}
+                                        {cardData?.car?.total_point || 0}
                                     </p>
                                 </div>
                             </div>
@@ -288,7 +288,7 @@ const CardDetail = () => {
 
                             <DetailItem
                                 label={t("total_point")}
-                                value={cardData.total_point || 0}
+                                value={cardData?.car?.total_point || 0}
                             />
                         </div>
                     </div>

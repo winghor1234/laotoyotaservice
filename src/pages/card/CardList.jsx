@@ -174,7 +174,7 @@ const CardList = () => {
                                     <p className="text-xs text-gray-500">
                                         {t("total_point")}
                                     </p>
-                                    <p>{item.total_point || 0}</p>
+                                    <p>{item.car?.total_point || 0}</p>
                                 </div>
 
                                 <div>
@@ -240,7 +240,7 @@ const CardList = () => {
                                     {item.card_type}
                                 </div>
                                 <div className="text-center">
-                                    {item.total_point || 0}
+                                    {item.car?.total_point || 0}
                                 </div>
 
                                 <div className="flex justify-center items-center gap-4">
