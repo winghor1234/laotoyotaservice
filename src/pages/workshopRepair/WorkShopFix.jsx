@@ -109,7 +109,7 @@ const WorkShopFix = ({ show, onClose }) => {
                                                 }}
                                                 className="px-3 py-2 text-sm cursor-pointer hover:bg-red-600 hover:text-white"
                                             >
-                                                {card.card_number} {card.card_type} : {card.total_point || 0}
+                                                {card.card_number} {card.card_type} : {card.car?.total_point || 0}
                                             </div>
                                         ))}
                                 </div>

@@ -300,7 +300,7 @@ const DetailUser = () => {
                                     <ModalInfo label={t("card_number")} value={selectedCard.card_number} primary />
                                     <ModalInfo label={t("vip_number")} value={selectedCard.vip_number} />
                                     <ModalInfo label={t("card_type")} value={selectedCard.card_type} />
-                                    <ModalInfo label={t("active_point")} value={`${selectedCard.total_point || 0} ${t("point")}`} color="text-green-600" />
+                                    <ModalInfo label={t("active_point")} value={`${selectedCard.car?.total_point || 0} ${t("point")}`} color="text-green-600" />
                                 </div>
                             </section>
 

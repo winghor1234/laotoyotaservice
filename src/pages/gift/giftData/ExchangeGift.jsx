@@ -23,7 +23,7 @@ const ExchangeGift = ({ show, onClose, handleFetch }) => {
     if (!show) return null;
 
     // ── helpers ──────────────────────────────────────────────────────────────
-    const cardPoints = selectedCard?.total_point ?? null;
+    const cardPoints = selectedCard?.car?.total_point ?? null;
 
     const isGiftDisabled = (giftCard) => cardPoints !== null && giftCard.gift_Point > cardPoints;
 
@@ -110,7 +110,7 @@ const ExchangeGift = ({ show, onClose, handleFetch }) => {
                                             <div
                                                 key={card.card_id}
                                                 onClick={() => {
-                                                    setSearch(`${card.card_number} ${card.card_type} : ${card.total_point} ${t("point")}`);
+                                                    setSearch(`${card.card_number} ${card.card_type} : ${card.car?.total_point ?? 0} ${t("point")}`);
                                                     setSelectedCard(card);
                                                     setValue("cardId", card.card_id);
                                                     setShowDropdown(false);
@@ -118,7 +118,7 @@ const ExchangeGift = ({ show, onClose, handleFetch }) => {
                                                 className="px-3 py-2 text-sm cursor-pointer hover:bg-red-600 hover:text-white truncate border-b border-gray-100 last:border-b-0 transition-colors"
                                                 title={`${card.card_number} ${card.card_type}`}
                                             >
-                                                {card.card_number} {card.card_type} : {card.total_point === null ? 0 : card.total_point} {t("point")}
+                                                {card.card_number} {card.card_type} : {card.car?.total_point ?? 0} {t("point")}
                                             </div>
                                         ))}
                                 </div>
