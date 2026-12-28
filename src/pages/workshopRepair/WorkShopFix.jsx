@@ -65,7 +65,7 @@ const WorkShopFix = ({ show, onClose }) => {
                             <input
                                 type="text"
                                 value={search}
-                                placeholder={t("select_card")}
+                                placeholder={t("select_car")}
                                 onChange={(e) => {
                                     setSearch(e.target.value);
                                     setSelectedCard(null);
@@ -94,7 +94,7 @@ const WorkShopFix = ({ show, onClose }) => {
                                 <div className="absolute z-10 top-[65px] w-full bg-white border border-gray-300 rounded-lg max-h-[200px] overflow-y-auto shadow">
                                     {cards
                                         .filter((card) =>
-                                            `${card.card_number} ${card.card_type}`
+                                            `${card.car?.frameNumber} ${card.car?.engineNumber} ${card.car?.plateNumber} ${card.card_type}`
                                                 .toLowerCase()
                                                 .includes(search.toLowerCase())
                                         )
@@ -102,14 +102,18 @@ const WorkShopFix = ({ show, onClose }) => {
                                             <div
                                                 key={card.card_id}
                                                 onClick={() => {
-                                                    setSearch(`${card.card_number} ${card.card_type}`);
+                                                    setSearch(`${card.car?.frameNumber} ${card.car?.engineNumber} ${card.car?.plateNumber} ${card.card_type}`);
                                                     setSelectedCard(card);
                                                     setValue("cardId", card.card_id);
                                                     setShowDropdown(false);
                                                 }}
                                                 className="px-3 py-2 text-sm cursor-pointer hover:bg-red-600 hover:text-white"
                                             >
-                                                {card.card_number} {card.card_type} : {card.car?.total_point || 0}
+                                                {`${card.car?.frameNumber} || `}
+                                                {card.car?.engineNumber && !["", "null", "undefined"].includes(String(card.car.engineNumber).trim().toLowerCase()) ? `${card.car.engineNumber} || ` : ""} 
+                                                
+                                                {card.car?.plateNumber && !["", "null", "undefined"].includes(String(card.car.plateNumber).trim().toLowerCase()) ? `${card.car.plateNumber} || ` : ""}
+                                                {card.card_type} : {card.car?.total_point || 0}
                                             </div>
                                         ))}
                                 </div>
