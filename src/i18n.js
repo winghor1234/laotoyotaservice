@@ -29,10 +29,6 @@ import promotionLo from "./locales/lo/promotionTranslate.json";
 import reportEn from "./locales/en/reportTranslate.json";
 import reportLo from "./locales/lo/reportTranslate.json";
 
-// auth log
-import authLogEn from "./locales/en/authLogTranslate.json";
-import authLogLo from "./locales/lo/authLogTranslate.json";
-
 // service
 import serviceEn from "./locales/en/serviceTranslate.json";
 import serviceLo from "./locales/lo/serviceTranslate.json";
@@ -83,12 +79,12 @@ const savedLang = localStorage.getItem("appLang") || "lo";
 
 i18n.use(initReactI18next).init({
     resources: {
-        en: { auth: authEn, authLog: authLogEn, booking: bookingEn, car: carEn, dashboard: dashboardEn, gift: giftEn, promotion: promotionEn, report: reportEn, service: serviceEn, timeZone: timeZoneEn, user: userEn, headerSidebar: headerSidebarEn, util: utilEn, branch: branchEn, employee: employeeEn, card: cardEn, store: storeEn, color: colorEn, setting: settingEn },
-        lo: { auth: authLo, authLog: authLogLo, booking: bookingLo, car: carLo, dashboard: dashboardLo, gift: giftLo, promotion: promotionLo, report: reportLo, service: serviceLo, timeZone: timeZoneLo, user: userLo, headerSidebar: headerSidebarLo, util: utilLo, branch: branchLo, employee: employeeLo, card: cardLo, store: storeLo, color: colorLo, setting: settingLo },
+        en: { auth: authEn, booking: bookingEn, car: carEn, dashboard: dashboardEn, gift: giftEn, promotion: promotionEn, report: reportEn, service: serviceEn, timeZone: timeZoneEn, user: userEn, headerSidebar: headerSidebarEn, util: utilEn, branch: branchEn, employee: employeeEn, card: cardEn, store: storeEn, color: colorEn, setting: settingEn },
+        lo: { auth: authLo, booking: bookingLo, car: carLo, dashboard: dashboardLo, gift: giftLo, promotion: promotionLo, report: reportLo, service: serviceLo, timeZone: timeZoneLo, user: userLo, headerSidebar: headerSidebarLo, util: utilLo, branch: branchLo, employee: employeeLo, card: cardLo, store: storeLo, color: colorLo, setting: settingLo },
     },
     lng: savedLang, // default จาก localStorage
     fallbackLng: "lo",
-    ns: ["auth", "authLog", "booking", "car","dashboard", "gift", "promotion", "report", "service", "timeZone","user","headerSidebar","util","branch","employee","card","store","color","setting"], // ระบุ namespace
+    ns: ["auth", "booking", "car","dashboard", "gift", "promotion", "report", "service", "timeZone","user","headerSidebar","util","branch","employee","card","store","color","setting"], // ระบุ namespace
     defaultNS: "auth",       // namespace default
     interpolation: { escapeValue: false },
 });
