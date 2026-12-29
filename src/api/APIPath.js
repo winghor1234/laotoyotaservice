@@ -6,7 +6,9 @@ export default class APIPath {
     static INSERT_CUSTOMER = `${this.BASE_URL}/user/insertCustomer`;
     static LOGIN = `${this.BASE_URL}/user/login`;
     static LOGIN_ADMIN = `${this.BASE_URL}/user/loginAdmin`;
+    static LOGOUT = `${this.BASE_URL}/user/logout`;
     static INSERT_ADMIN = `${this.BASE_URL}/user/registerAdmin`;
+    static GET_AUTH_LOGS = `${this.BASE_URL}/authlog/getAll`;
     static SELECT_ALL_USER = `${this.BASE_URL}/user/selAll`;
     static SELECT_ONE_USER(id) { return `${this.BASE_URL}/user/selOne/${id}` }
     static SEARCH = `${this.BASE_URL}/user/search`;
@@ -116,6 +118,7 @@ export default class APIPath {
     static IMPORT_CAR_BULK = `${this.BASE_URL}/car/insert/bulk`;
     static UPDATE_CAR(id) { return `${this.BASE_URL}/car/update/${id}` }
     static DELETE_CAR(id) { return `${this.BASE_URL}/car/delete/${id}` }
+    // static DELETE_ALL_CAR = `${this.BASE_URL}/car/deleteAll` NEW
 
 
     // Service API
@@ -130,9 +133,10 @@ export default class APIPath {
 
     // Time API
     static SELECT_ALL_TIME = `${this.BASE_URL}/time/selAll`;
+    static SELECT_ALL_TIME_RECORDS = `${this.BASE_URL}/time/all`;
     static SEARCH_TIME = `${this.BASE_URL}/time/search`;
     static SELECT_ONE_TIME(id) { return `${this.BASE_URL}/time/selOne/${id}` }
-    static SELECT_TIME_BY_BRANCH(id) { return `${this.BASE_URL}/time/selBy/:branchId/${id}` }
+    static SELECT_TIME_BY_BRANCH(id) { return `${this.BASE_URL}/time/selBy/${id}` }
     static GET_ALL_TIME = `${this.BASE_URL}/time/getAll`;
     static EXPORT_TIME = `${this.BASE_URL}/time/export`;
     static CREATE_TIME = `${this.BASE_URL}/time/insert`;

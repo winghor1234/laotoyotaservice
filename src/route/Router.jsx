@@ -25,6 +25,7 @@ import GiftList from "../pages/gift/giftData/GiftList";
 import ServiceList from "../pages/servicing/serviceInformation/ServiceList";
 
 import ReportList from "../pages/report/ReportList";
+import AuthLogList from "../pages/authLog/AuthLogList";
 import FixList from "../pages/Booking/fix/FixList";
 import FixDetails from "../pages/Booking/fix/FixDetails";
 import BookingSuccess from "../pages/Booking/approve/BookingSuccess";
@@ -248,6 +249,10 @@ const router = createBrowserRouter([
       {
         path: "report",
         element: <ReportList />,
+      },
+      {
+        path: "auth-log",
+        element: <AuthLogList />,
       },
       {
         path: "branch",
