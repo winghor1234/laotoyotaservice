@@ -52,15 +52,9 @@ const Sidebar = ({ sidebarOpen, setSidebarOpen }) => {
 
   const displayLogo = logo || defaultLogo;
 
-  const handleLogout = async () => {
-    try {
-      await axiosInstance.post(APIPath.LOGOUT);
-    } catch (error) {
-      console.error("Logout log failed:", error);
-    } finally {
-      removeToken();
-      navigate("/");
-    }
+  const handleLogout = () => {
+    removeToken();
+    navigate("/");
   };
 
   // ==========================================
