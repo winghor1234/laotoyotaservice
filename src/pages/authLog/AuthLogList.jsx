@@ -39,7 +39,7 @@ const AuthLogList = () => {
 
     useEffect(() => {
         fetchData();
-    }, );
+    }, []);
 
     const formatDate = (value) => {
         if (!value) return "-";
