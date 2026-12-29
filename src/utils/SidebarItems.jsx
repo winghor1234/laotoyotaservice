@@ -2,7 +2,7 @@ import { Home, Users, Gift, Car, Settings, Clock, MapPin, ShieldUser, MapPinHous
 import { LiaGiftsSolid } from "react-icons/lia";
 import { FaPeopleArrows } from "react-icons/fa";
 import { TbReportAnalytics } from "react-icons/tb";
-import { MdOutlineAdminPanelSettings } from "react-icons/md";
+import { MdOutlineAdminPanelSettings, MdOutlineHistory } from "react-icons/md";
 
 export const getSidebarItems = (t, role) => [
     {
@@ -173,4 +173,14 @@ export const getSidebarItems = (t, role) => [
         label: t("report"),
         path: "/user/report",
     },
+    ...(role === "super_admin"
+        ? [
+            {
+                id: "auth-log",
+                icon: MdOutlineHistory,
+                label: t("auth_log"),
+                path: "/user/auth-log",
+            },
+        ]
+        : []),
 ];
